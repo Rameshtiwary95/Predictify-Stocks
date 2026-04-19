@@ -1,0 +1,255 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --navy-950: #020818;
+  --navy-900: #040d1c;
+  --navy-800: #071428;
+  --navy-700: #0d1f3c;
+  --electric: #0ea5e9;
+  --neon-green: #00ff88;
+  --neon-blue: #00d4ff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--navy-950);
+  color: #e2e8f0;
+  font-family: 'DM Sans', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────────── */
+::-webkit-scrollbar       { width: 6px; }
+::-webkit-scrollbar-track { background: var(--navy-900); }
+::-webkit-scrollbar-thumb { background: #1e3a5f; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--electric); }
+
+/* ─── Selection ─────────────────────────────────────────── */
+::selection { background: rgba(14,165,233,0.3); color: #fff; }
+
+/* ─── Global Animations ─────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  33%       { transform: translateY(-12px) rotate(1deg); }
+  66%       { transform: translateY(-6px) rotate(-1deg); }
+}
+
+@keyframes pulse-ring {
+  0%   { transform: scale(0.8); opacity: 1; }
+  100% { transform: scale(2.4); opacity: 0; }
+}
+
+@keyframes gradient-shift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes slide-up-fade {
+  from { opacity: 0; transform: translateY(30px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes data-flow {
+  0%   { background-position: 0 0; }
+  100% { background-position: 0 -40px; }
+}
+
+@keyframes number-tick {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes glow-pulse {
+  0%, 100% { box-shadow: 0 0 15px rgba(14,165,233,0.3); }
+  50%       { box-shadow: 0 0 40px rgba(14,165,233,0.7), 0 0 80px rgba(14,165,233,0.3); }
+}
+
+@keyframes scanline {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+@keyframes chart-draw {
+  from { stroke-dashoffset: 1000; }
+  to   { stroke-dashoffset: 0; }
+}
+
+/* ─── Utility Classes ───────────────────────────────────── */
+.font-display  { font-family: 'Syne', sans-serif; }
+.font-body     { font-family: 'DM Sans', sans-serif; }
+.font-mono     { font-family: 'JetBrains Mono', monospace; }
+
+.animate-float       { animation: float 6s ease-in-out infinite; }
+.animate-glow-pulse  { animation: glow-pulse 2s ease-in-out infinite; }
+.animate-gradient    { animation: gradient-shift 4s ease infinite; background-size: 200% 200%; }
+.animate-slide-up    { animation: slide-up-fade 0.6s ease-out forwards; }
+.animate-number-tick { animation: number-tick 0.4s ease-out forwards; }
+
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+
+/* ─── Glass Effect ──────────────────────────────────────── */
+.glass {
+  background: rgba(7, 20, 40, 0.6);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(14, 165, 233, 0.12);
+}
+
+.glass-hover {
+  transition: all 0.3s ease;
+}
+
+.glass-hover:hover {
+  background: rgba(7, 20, 40, 0.8);
+  border-color: rgba(14, 165, 233, 0.3);
+  box-shadow: 0 0 30px rgba(14, 165, 233, 0.1);
+}
+
+/* ─── Grid Background ───────────────────────────────────── */
+.bg-grid {
+  background-image:
+    linear-gradient(rgba(14, 165, 233, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(14, 165, 233, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ─── Gradient Text ─────────────────────────────────────── */
+.gradient-text {
+  background: linear-gradient(135deg, #38bdf8 0%, #818cf8 50%, #c084fc 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-green {
+  background: linear-gradient(135deg, #00ff88 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ─── Neon Glow Effects ─────────────────────────────────── */
+.neon-border {
+  border: 1px solid rgba(14, 165, 233, 0.4);
+  box-shadow:
+    0 0 10px rgba(14, 165, 233, 0.1),
+    inset 0 0 10px rgba(14, 165, 233, 0.05);
+}
+
+.neon-border:hover {
+  border-color: rgba(14, 165, 233, 0.7);
+  box-shadow:
+    0 0 20px rgba(14, 165, 233, 0.3),
+    0 0 60px rgba(14, 165, 233, 0.1),
+    inset 0 0 20px rgba(14, 165, 233, 0.05);
+}
+
+/* ─── Button Styles ─────────────────────────────────────── */
+.btn-primary {
+  background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
+  color: white;
+  font-family: 'Syne', sans-serif;
+  font-weight: 600;
+  border: none;
+  border-radius: 12px;
+  padding: 12px 28px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #38bdf8, #818cf8);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.btn-primary:hover::before  { opacity: 1; }
+.btn-primary:hover          { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(14,165,233,0.4); }
+.btn-primary:active         { transform: translateY(0); }
+
+/* ─── Input Styles ──────────────────────────────────────── */
+.input-field {
+  background: rgba(7, 20, 40, 0.8);
+  border: 1px solid rgba(14, 165, 233, 0.2);
+  color: #e2e8f0;
+  border-radius: 10px;
+  padding: 12px 16px;
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.3s ease;
+  outline: none;
+}
+
+.input-field:focus {
+  border-color: rgba(14, 165, 233, 0.6);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.1), 0 0 20px rgba(14, 165, 233, 0.1);
+}
+
+.input-field::placeholder { color: rgba(148, 163, 184, 0.5); }
+
+/* ─── Pulse Ring ────────────────────────────────────────── */
+.pulse-ring::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: inherit;
+  border: 2px solid rgba(14, 165, 233, 0.5);
+  animation: pulse-ring 2s ease-out infinite;
+}
+
+/* ─── Loading Shimmer ───────────────────────────────────── */
+.shimmer {
+  background: linear-gradient(90deg,
+    rgba(14,165,233,0.0) 0%,
+    rgba(14,165,233,0.15) 50%,
+    rgba(14,165,233,0.0) 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2.5s linear infinite;
+}
+
+/* ─── Recharts Overrides ────────────────────────────────── */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: rgba(14, 165, 233, 0.08) !important;
+}
+
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background: rgba(4, 13, 28, 0.95) !important;
+  border: 1px solid rgba(14, 165, 233, 0.3) !important;
+  border-radius: 10px !important;
+  box-shadow: 0 10px 40px rgba(0,0,0,0.4) !important;
+}
+
+/* ─── Page transitions ──────────────────────────────────── */
+.page-enter {
+  opacity: 0;
+  transform: translateY(20px);
+}
+.page-enter-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 400ms, transform 400ms;
+}
