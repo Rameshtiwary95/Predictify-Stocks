@@ -1,2 +1,0 @@
-"""Stock prediction package."""
-

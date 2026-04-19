@@ -1,7 +1,0 @@
-matplotlib
-numpy
-pandas
-scikit-learn
-streamlit
-yfinance
-tensorflow; python_version < "3.13"
